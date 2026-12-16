@@ -65,6 +65,10 @@ class W {
 class A {
     public readonly Paragraph = 'a:p';
     public readonly ParagraphProperties = 'a:pPr';
+    /**
+     * End paragraph run properties. Must be the last child of the paragraph.
+     */
+    public readonly EndParagraphRunProperties = 'a:endParaRPr';
     public readonly Run = 'a:r';
     public readonly RunProperties = 'a:rPr';
     public readonly Text = 'a:t';

@@ -109,6 +109,61 @@ describe(OfficeMarkup, () => {
             });
 
         });
+
+        describe(officeMarkup.modify.joinParagraphs, () => {
+
+            test('moves all content nodes, not only runs', () => {
+                const body = parseXml(`
+                    <w:body>
+                        <w:p>
+                            <w:pPr></w:pPr>
+                            <w:r></w:r>
+                        </w:p>
+                        <w:p>
+                            <w:pPr></w:pPr>
+                            <w:r></w:r>
+                            <w:hyperlink></w:hyperlink>
+                            <w:sdt></w:sdt>
+                            <w:ins></w:ins>
+                        </w:p>
+                    </w:body>
+                `);
+                const [first, second] = body.childNodes;
+
+                officeMarkup.modify.joinParagraphs(first, second);
+
+                expect(first.childNodes.map(node => node.nodeName)).toEqual([
+                    'w:pPr', 'w:r', 'w:r', 'w:hyperlink', 'w:sdt', 'w:ins'
+                ]);
+                expect(second.childNodes.map(node => node.nodeName)).toEqual([
+                    'w:pPr'
+                ]);
+            });
+
+            test('does not move DrawingML paragraph properties', () => {
+                const body = parseXml(`
+                    <a:txBody>
+                        <a:p>
+                            <a:pPr></a:pPr>
+                            <a:r></a:r>
+                        </a:p>
+                        <a:p>
+                            <a:pPr></a:pPr>
+                            <a:r></a:r>
+                            <a:br></a:br>
+                            <a:endParaRPr></a:endParaRPr>
+                        </a:p>
+                    </a:txBody>
+                `);
+                const [first, second] = body.childNodes;
+
+                officeMarkup.modify.joinParagraphs(first, second);
+
+                expect(first.childNodes.map(node => node.nodeName)).toEqual([
+                    'a:pPr', 'a:r', 'a:r', 'a:br'
+                ]);
+            });
+        });
     });
 
 });

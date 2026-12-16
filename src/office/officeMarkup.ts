@@ -501,7 +501,7 @@ class Modify {
     }
 
     /**
-     * Take all runs from 'second' and move them to 'first'.
+     * Take all the content of 'second' and move it to 'first'.
      */
     public joinParagraphs(first: XmlNode, second: XmlNode): void {
         if (first === second)
@@ -510,12 +510,19 @@ class Modify {
         let childIndex = 0;
         while (second.childNodes && childIndex < second.childNodes.length) {
             const curChild = second.childNodes[childIndex];
-            if (officeMarkup.query.isRunNode(curChild)) {
-                xml.modify.removeChild(second, childIndex);
-                xml.modify.appendChild(first, curChild);
-            } else {
+
+            // Skip paragraph properties.
+            if (
+                officeMarkup.query.isParagraphPropertiesNode(curChild) ||
+                curChild.nodeName === OmlNode.A.EndParagraphRunProperties
+            ) {
                 childIndex++;
+                continue;
             }
+
+            // Move any other content to the first paragraph.
+            xml.modify.removeChild(second, childIndex);
+            xml.modify.appendChild(first, curChild);
         }
     }
 
