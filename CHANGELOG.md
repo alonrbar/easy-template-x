@@ -1,5 +1,11 @@
 # Changelog
 
+## [8.1.2 - 2026-12-16](https://github.com/alonrbar/easy-template-x/tree/v8.1.2)
+
+### Fixed
+
+- Fix links dropped in single paragraph loops ([#168](https://github.com/alonrbar/easy-template-x/issues/168)).
+
 ## [8.1.1 - 2026-11-19](https://github.com/alonrbar/easy-template-x/tree/v8.1.1)
 
 ### Fixed
