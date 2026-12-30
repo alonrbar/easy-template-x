@@ -1,5 +1,11 @@
 # Changelog
 
+## [8.1.3 - 2026-12-30](https://github.com/alonrbar/easy-template-x/tree/v8.1.3)
+
+### Fixed
+
+- Fix XML encoding of link text and tooltip ([#169](https://github.com/alonrbar/easy-template-x/issues/169)).
+
 ## [8.1.2 - 2026-12-16](https://github.com/alonrbar/easy-template-x/tree/v8.1.2)
 
 ### Fixed
