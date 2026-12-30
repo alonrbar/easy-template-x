@@ -174,7 +174,7 @@ function standardCategoriesMarkup(chartData: StandardChartData, sheetName: strin
         <c:ptCount val="${chartData.categories.names.length}"/>
         ${chartData.categories.names.map((name, index) => `
             <c:pt idx="${index}">
-                <c:v>${getCategoryName(name)}</c:v>
+                <c:v>${xml.parser.encodeValue(getCategoryName(name))}</c:v>
             </c:pt>
         `).join("\n")}
     `;
@@ -209,7 +209,7 @@ function standardCategoriesMarkup(chartData: StandardChartData, sheetName: strin
         return `
             <c:cat>
                 <c:strRef>
-                    <c:f>${formula}</c:f>
+                    <c:f>${xml.parser.encodeValue(formula)}</c:f>
                     <c:strCache>
                         ${ptNodes}
                     </c:strCache>
@@ -226,9 +226,9 @@ function standardCategoriesMarkup(chartData: StandardChartData, sheetName: strin
     return `
         <c:cat>
             <c:numRef>
-                <c:f>${formula}</c:f>
+                <c:f>${xml.parser.encodeValue(formula)}</c:f>
                 <c:numCache>
-                    <c:formatCode>${formatCodeValue}</c:formatCode>
+                    <c:formatCode>${xml.parser.encodeValue(formatCodeValue)}</c:formatCode>
                     ${ptNodes}
                 </c:numCache>
             </c:numRef>
@@ -266,7 +266,7 @@ function scatterXValuesMarkup(chartData: ScatterChartData, sheetName: string): s
     return `
         <c:xVal>
             <c:numRef>
-                <c:f>${formula}</c:f>
+                <c:f>${xml.parser.encodeValue(formula)}</c:f>
                 <c:numCache>
                     <c:formatCode>General</c:formatCode>
                     ${ptNodes}
@@ -389,7 +389,7 @@ function titleMarkup(seriesName: string, seriesIndex: number, chartData: ChartDa
     if (!sheetName) {
         return `
             <c:tx>
-                <c:v>${seriesName}</c:v>
+                <c:v>${xml.parser.encodeValue(seriesName)}</c:v>
             </c:tx>
         `;
     }
@@ -398,11 +398,11 @@ function titleMarkup(seriesName: string, seriesIndex: number, chartData: ChartDa
     return `
         <c:tx>
             <c:strRef>
-                <c:f>${formula}</c:f>
+                <c:f>${xml.parser.encodeValue(formula)}</c:f>
                 <c:strCache>
                     <c:ptCount val="1"/>
                     <c:pt idx="0">
-                        <c:v>${seriesName}</c:v>
+                        <c:v>${xml.parser.encodeValue(seriesName)}</c:v>
                     </c:pt>
                 </c:strCache>
             </c:strRef>
@@ -443,7 +443,7 @@ function standardValuesMarkup(seriesIndex: number, chartData: StandardChartData,
     return `
         <c:val>
             <c:numRef>
-                <c:f>${formula}</c:f>
+                <c:f>${xml.parser.encodeValue(formula)}</c:f>
                 <c:numCache>
                     <c:formatCode>General</c:formatCode>
                     <c:ptCount val="${chartData.categories.names.length}" />
@@ -529,7 +529,7 @@ function scatterValuesMarkup(seriesIndex: number, chartData: ScatterChartData, s
     const yVal = `
         <c:yVal>
             <c:numRef>
-                <c:f>${yValFormula}</c:f>
+                <c:f>${xml.parser.encodeValue(yValFormula)}</c:f>
                 <c:numCache>
                     <c:formatCode>General</c:formatCode>
                     ${ptCountNode}
@@ -548,7 +548,7 @@ function scatterValuesMarkup(seriesIndex: number, chartData: ScatterChartData, s
     const bubbleSize = `
         <c:bubbleSize>
             <c:numRef>
-                <c:f>${bubbleSizeFormula}</c:f>
+                <c:f>${xml.parser.encodeValue(bubbleSizeFormula)}</c:f>
                 <c:numCache>
                     <c:formatCode>General</c:formatCode>
                     ${ptCountNode}
@@ -879,10 +879,11 @@ async function updateTablePart(sheetPart: OpenXmlPart, chartData: ChartData) {
     const firstColumnName = isScatterChartData(chartData) ? xValuesTitle : space;
     const otherColumns = chartData.series.map((s, index) => {
         const baseIndex = isBubbleChartData(chartData) ? index * 2 : index;
+        const name = xml.parser.encodeAttributeValue(s.name);
         return `
-            <tableColumn id="${baseIndex + 2}" name="${s.name}"/>
+            <tableColumn id="${baseIndex + 2}" name="${name}"/>
             ${isBubbleChartData(chartData) ? `
-                <tableColumn id="${baseIndex + 3}" name="${s.name} Size"/>
+                <tableColumn id="${baseIndex + 3}" name="${name} Size"/>
             ` : ""}
         `;
     });

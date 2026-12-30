@@ -79,6 +79,26 @@ describe(XmlUtils, () => {
             });
         });
 
+        describe(xml.parser.encodeValue, () => {
+
+            it('encodes a value with xml reserved characters', () => {
+                const value = xml.parser.encodeValue('Q&A <b> "quoted" &lt;');
+                expect(value).toEqual('Q&amp;A &lt;b&gt; &quot;quoted&quot; &amp;lt;');
+            });
+
+            it('does not throw on empty values', () => {
+                const valEmpty = xml.parser.encodeValue('');
+                expect(valEmpty).toEqual('');
+
+                const valNull = xml.parser.encodeValue(null);
+                expect(valNull).toEqual('');
+
+                const valUndefined = xml.parser.encodeValue(undefined);
+                expect(valUndefined).toEqual('');
+            });
+
+        });
+
         describe(xml.modify.insertBefore, () => {
 
             it('inserts before an only child', () => {

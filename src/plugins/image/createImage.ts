@@ -43,7 +43,7 @@ export function createImage(imageId: number, relId: string, content: ImageConten
 
 function docProperties(imageId: number, name: string, content: ImageContent): string {
     if (content.altText) {
-        return `<wp:docPr id="${imageId}" name="${name}" descr="${content.altText}"/>`;
+        return `<wp:docPr id="${imageId}" name="${name}" descr="${xml.parser.encodeAttributeValue(content.altText)}"/>`;
     }
 
     return `

@@ -1,5 +1,5 @@
 import { InternalArgumentMissingError, InternalError } from "src/errors";
-import { last } from "src/utils";
+import { last, stringValue } from "src/utils";
 import { COMMENT_NODE_NAME, XmlGeneralNode, XmlNode, XmlNodeType } from "./xmlNode";
 import { TEXT_NODE_NAME, XmlCommentNode } from "./xmlNode";
 import { XmlTextNode } from "./xmlNode";
@@ -63,12 +63,7 @@ class Parser {
      * https://stackoverflow.com/questions/7918868/how-to-escape-xml-entities-in-javascript
      */
     public encodeValue(str: string): string {
-        if (str === null || str === undefined)
-            throw new InternalArgumentMissingError("str");
-        if (typeof str !== 'string')
-            throw new TypeError(`Expected a string, got '${(str as any).constructor.name}'.`);
-
-        return str
+        return stringValue(str)
             .replace(Parser.invalidXmlChars, '')
             .replace(/[<>&'"\r]/g, c => {
                 switch (c) {

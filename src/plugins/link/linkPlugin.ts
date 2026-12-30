@@ -41,7 +41,7 @@ export class LinkPlugin extends TemplatePlugin {
 
         let tooltip = '';
         if (content.tooltip) {
-            tooltip += `w:tooltip="${content.tooltip}" `;
+            tooltip += `w:tooltip="${xml.parser.encodeAttributeValue(content.tooltip)}" `;
         }
 
         const markupText = `
@@ -50,7 +50,7 @@ export class LinkPlugin extends TemplatePlugin {
                     <w:rPr>
                         <w:rStyle w:val="Hyperlink"/>
                     </w:rPr>
-                    <w:t>${content.text || content.target}</w:t>
+                    <w:t>${xml.parser.encodeValue(content.text || content.target)}</w:t>
                 </w:r>
             </w:hyperlink>
         `;
